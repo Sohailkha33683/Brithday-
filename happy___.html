@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Yogu</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating text */
+.text {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 20px;
+  animation: fall linear infinite;
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+/* Falling animation */
+@keyframes fall {
+  from {
+    transform: translateY(-60px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Center birthday text */
+.center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: bold;
+  color: #ff2d95;
+  text-align: center;
+  text-shadow: 0 0 15px #ff2d95, 0 0 30px #ff2d95;
+  animation: pulse 2s infinite;
+  z-index: 5;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+  🎂 Happy Birthday Yogu 💖
+</div>
+
+<script>
+const messages = [
+  "🎉 Happy Birthday Yogu 🎂",
+  "💖 Happy Birthday sister💖",
+  "🎁 Happy Birthday Yogu",
+  "✨ Happy Birthday sister✨",
+  "🎂 janmdin Mubarak Ho Meri bahan🎉"
+];
+
+const colors = ["#00ffcc", "#ff2d95", "#ffd700", "#00ff00", "#ff4444"];
+
+function createText() {
+  const t = document.createElement("div");
+  t.className = "text";
+  t.innerText = messages[Math.floor(Math.random() * messages.length)];
+  t.style.left = Math.random() * window.innerWidth + "px";
+  t.style.top = "-50px";
+  t.style.color = colors[Math.floor(Math.random() * colors.length)];
+  t.style.fontSize = (Math.random() * 14 + 14) + "px";
+  t.style.animationDuration = (Math.random() * 5 + 4) + "s";
+  document.body.appendChild(t);
+
+  setTimeout(() => t.remove(), 9000);
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💗";
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.animationDuration = (Math.random() * 4 + 3) + "s";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 7000);
+}
+
+setInterval(createText, 200);
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
